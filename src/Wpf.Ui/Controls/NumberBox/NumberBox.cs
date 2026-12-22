@@ -526,9 +526,9 @@ public partial class NumberBox : Wpf.Ui.Controls.TextBox {
 		var currentValue = Value ?? 0d;
 
 		if (stepKind == StepKind.Small && CoerceSmallChangeCallback is not null) {
-			change = CoerceSmallChangeCallback(this, currentValue, change);
+			change = CoerceSmallChangeCallback(currentValue, change);
 		} else if (stepKind == StepKind.Large && CoerceLargeChangeCallback is not null) {
-			change = CoerceLargeChangeCallback(this, currentValue, change);
+			change = CoerceLargeChangeCallback(currentValue, change);
 		}
 
 		var newValue = currentValue + change;
